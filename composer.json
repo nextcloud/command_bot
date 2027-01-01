@@ -33,6 +33,7 @@
 		"psalm:update-baseline": "psalm --threads=1 --update-baseline --set-baseline=tests/psalm-baseline.xml",
 		"rector:check": "rector --dry-run",
 		"rector:fix": "rector && composer cs:fix",
+		"rector": "@rector:fix",
 		"test:unit": "echo 'Only testing installation of the app'",
 		"bin": "echo 'bamarni/composer-bin-plugin is a dev dependency and not installed'",
 		"post-install-cmd": [

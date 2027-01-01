@@ -11,7 +11,7 @@ namespace OCA\CommandBot\Migration;
 
 use Closure;
 use OCP\DB\ISchemaWrapper;
-use OCP\DB\Types;
+use OCP\DB\Schema\ColumnType;
 use OCP\Migration\IOutput;
 use OCP\Migration\SimpleMigrationStep;
 
@@ -28,24 +28,24 @@ class Version1000Date20250128141713 extends SimpleMigrationStep {
 		$schema = $schemaClosure();
 		if (!$schema->hasTable('tcb_commands')) {
 			$table = $schema->createTable('tcb_commands');
-			$table->addColumn('id', Types::BIGINT, [
+			$table->addColumn('id', ColumnType::Bigint, [
 				'autoincrement' => true,
 				'notnull' => true,
 				'length' => 20,
 			]);
 
-			$table->addColumn('token', Types::STRING, [
+			$table->addColumn('token', ColumnType::String, [
 				'notnull' => true,
 				'length' => 64,
 			]);
-			$table->addColumn('command', Types::STRING, [
+			$table->addColumn('command', ColumnType::String, [
 				'notnull' => true,
 				'length' => 128,
 			]);
-			$table->addColumn('message', Types::TEXT, [
+			$table->addColumn('message', ColumnType::Text, [
 				'notnull' => false,
 			]);
-			$table->addColumn('count', Types::BIGINT, [
+			$table->addColumn('count', ColumnType::Bigint, [
 				'notnull' => false,
 				'default' => 0,
 			]);

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace OCA\CommandBot\Model;
 
 use OCP\AppFramework\Db\Entity;
-use OCP\DB\Types;
+use OCP\DB\Schema\ColumnType;
 
 /**
  * @method void setToken(string $token)
@@ -28,9 +28,9 @@ class Command extends Entity {
 	protected int $count = 0;
 
 	public function __construct() {
-		$this->addType('token', Types::STRING);
-		$this->addType('command', Types::STRING);
-		$this->addType('message', Types::TEXT);
-		$this->addType('count', Types::BIGINT);
+		$this->addType('token', ColumnType::String);
+		$this->addType('command', ColumnType::String);
+		$this->addType('message', ColumnType::Text);
+		$this->addType('count', ColumnType::Bigint);
 	}
 }
